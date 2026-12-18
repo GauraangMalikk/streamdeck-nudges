@@ -1,0 +1,8 @@
+# Built on your Mac by install.sh; never committed
+*.app/
+plugin/*.sdPlugin/bin/song-cover
+plugin/*.sdPlugin/bin/label
+plugin/*.sdPlugin/logs/
+# Your own settings live in ~/Library/Application Support/Nudges, not here
+config.json
+.DS_Store

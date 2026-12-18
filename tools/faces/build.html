@@ -1,0 +1,20 @@
+<!doctype html><canvas width="144" height="144"></canvas><script src="faces.js"></script><pre id="out"></pre><script>
+// Builds the plugin's bin/faces.json (run build.sh). Clip "Name|look|stage" or "Name|look|done".
+const LOOKS={Water:['Water','Sip','Drink up'],Stand:['Stand up','Up!','On your feet'],Stretch:['Stretch','Loosen up','Reach up'],Walk:['Walk','Walk','Walk'],
+ Breakfast:['Breakfast','Fuel up','Morning food'],Lunch:['Lunch','Lunch time','Eat'],Snack:['Snack','A bite','Fruit?'],Dinner:['Dinner','Supper','Dinner time'],
+ Finish:['Wrap up','Save work','Wind down'],Relax:['Relax','Unwind','Slow down'],Ready:['Brush','Teeth','Brush up'],Screens:['Screens off','Unplug','Lights out'],Sleep:['Sleep','Bedtime','Good night'],
+ Eyes:['Look far','Eyes','Look away'],Daylight:['Daylight','Sunlight','Go outside'],Breathe:['Breathe','Slow breath','One minute'],Text:['Text someone','Say hi','Message'],Call:['Call soon','Get ready','Call in 10']};
+const ID={Water:0,Stand:1,Stretch:2,Walk:3,Breakfast:4,Lunch:5,Snack:6,Dinner:7,Finish:8,Relax:9,Ready:10,Screens:11,Sleep:12,Eyes:17,Daylight:18,Breathe:19,Text:20,Call:21};
+const c=document.querySelector('canvas'),frames=[],clips={},cache=new Map();
+function add(key,id,stage,src,o){paint(c,id,0,stage,0,src,o);const img=c.toDataURL().split(',')[1];if(!cache.has(img)){cache.set(img,frames.length);frames.push(img)}clips[key]=[cache.get(img)]}
+for(const [name,words] of Object.entries(LOOKS)){
+ const id=ID[name],walk=name==='Walk';
+ const looks={a:{word:words[0]},b:{word:words[1],deco:'sparkle'},c:{word:words[2],deco:name==='Water'?'bottle':'rug'},hat:{word:words[0],deco:'hat'}};
+ if(walk)looks.snow={deco:'snow'};
+ for(const [look,o] of Object.entries(looks)){
+  for(let s=0;s<4;s++)add(name+'|'+look+'|'+s,id,s,id,{...o,blank:walk});
+  add(name+'|'+look+'|done',14,0,id,{deco:o.deco==='bottle'?'bottle':o.deco});
+ }
+}
+document.getElementById('out').textContent=JSON.stringify({frames,clips});
+</script>

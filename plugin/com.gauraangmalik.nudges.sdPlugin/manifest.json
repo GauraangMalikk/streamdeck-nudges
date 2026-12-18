@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.gauraangmalik.nudges",
+  "Name": "Nudges",
+  "Version": "1.0.0.0",
+  "Author": "Gauraang Malik",
+  "Description": "Gentle reminders on your Next Track key. It shows the song's cover until it's time for water, a walk or bed. Tap skips the song, double tap means seen, hold saves the song.",
+  "URL": "https://github.com/GauraangMalikk/streamdeck-nudges",
+  "Category": "Nudges",
+  "CategoryIcon": "imgs/category",
+  "Icon": "imgs/plugin",
+  "CodePath": "bin/plugin.js",
+  "Nodejs": { "Version": "20" },
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "6.6" },
+  "OS": [{ "Platform": "mac", "MinimumVersion": "14" }],
+  "Actions": [
+    {
+      "UUID": "com.gauraangmalik.nudges.key",
+      "Name": "Next Track + Nudges",
+      "Tooltip": "The song's cover, or a reminder when one is due. Tap: next song. Double tap: seen. Hold: save the song.",
+      "Icon": "imgs/next-icon",
+      "Controllers": ["Keypad"],
+      "SupportedInMultiActions": true,
+      "States": [{ "Image": "imgs/next" }]
+    }
+  ]
+}

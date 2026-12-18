@@ -1,0 +1,9 @@
+{
+  "dayStart": "auto",
+  "sleep": "23:30",
+  "off": [],
+  "location": { "latitude": null, "longitude": null },
+  "units": "celsius",
+  "callSoon": false,
+  "coverLookup": true
+}

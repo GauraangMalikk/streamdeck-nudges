@@ -161,6 +161,14 @@ This keeps your settings. `./uninstall.sh --all` removes them too.
 
 This builds the three helpers into a temporary folder, writes a label on a picture, and runs the rules and the key's gestures with a fake clock (17 tests). It never touches Music, your calendar or Stream Deck. GitHub Actions runs it on every push.
 
+## More from my desk
+
+- [mac-music-and-sound](https://github.com/GauraangMalikk/mac-music-and-sound): your AirPlay speaker and your Mac, playing as one
+- [streamdeck-mac-brightness](https://github.com/GauraangMalikk/streamdeck-mac-brightness): your MacBook’s real backlight on a Stream Deck+ knob, down to off
+- [streamdeck-window-dials](https://github.com/GauraangMalikk/streamdeck-window-dials): Stream Deck+ knobs for windows, tabs and apps
+- [thrustmaster-app-shifter](https://github.com/GauraangMalikk/thrustmaster-app-shifter): each gear of a Thrustmaster shifter opens an app
+- [Capture120](https://github.com/GauraangMalikk/Capture120): play your console on your Mac: sharper, smoother, low lag
+
 ## License
 
 MIT. Weather data by [Open-Meteo](https://open-meteo.com/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
